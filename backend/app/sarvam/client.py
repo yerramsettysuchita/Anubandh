@@ -25,6 +25,7 @@ BASE_URL = "https://api.sarvam.ai"
 STT_MODEL = "saaras:v4"
 CHAT_MODEL = "sarvam-105b"
 LIVE_CHAT_MODEL = "sarvam-105b-conversations"
+DECISION_MODEL = "sarvam-prism"
 SILENCE_MS = 400
 LIVE_SAMPLE_RATE = 24000
 ONE_LINE = "Reply with compact JSON on a single line, with no blank space around it."
@@ -145,6 +146,21 @@ class SarvamClient:
         )
         return (response.choices[0].message.content or "").strip(), timing
 
+    async def decide(self, state: dict, questions: dict) -> tuple[dict, Timing]:
+        """Probabilities for set questions. It never writes text."""
+        # https://docs.sarvam.ai/api/token-factory/decisions-api.md
+        response, timing = await self._call(
+            "decide",
+            lambda: self._sdk.decisions.create(
+                model=DECISION_MODEL,
+                state=state,
+                questions=questions,
+                request_options={"timeout_in_seconds": 15, "max_retries": 0},
+            ),
+            attempts=2,
+        )
+        return response.answers, timing
+
     def listen(self, language: str, keyterms: list[str]):
         """Open a live speech-to-text stream. Use as an async context manager."""
         # Raw 16 kHz mono PCM. keyterms bias final transcripts towards family names.
@@ -188,6 +204,8 @@ class SarvamClient:
     ) -> tuple[M, Timing]:
         # Structured output: https://docs.sarvam.ai/api/token-factory/chat-completions.md
         # Reasoning tokens count towards max_tokens, so leave room for them.
+        warmth = iter((0, 0.3, 0.6))
+
         async def once() -> M:
             response = await self._sdk.chat.completions_v2(
                 model=CHAT_MODEL,
@@ -203,14 +221,15 @@ class SarvamClient:
                         "schema": schema.model_json_schema(),
                     },
                 },
-                temperature=0,
+                temperature=next(warmth),
                 max_tokens=4096,
                 request_options={"timeout_in_seconds": 60, "max_retries": 0},
             )
             try:
                 return schema.model_validate_json(response.choices[0].message.content or "")
             except ValidationError:
-                # Now and then it writes blank lines until it runs out of room. Ask again.
+                # Now and then it writes blank lines until it runs out of room. Asked the
+                # same way it does so again, so each new try is a little less strict.
                 raise SarvamError("extract", "unfinished reply") from None
 
         return await self._call("extract", once)

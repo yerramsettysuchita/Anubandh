@@ -131,3 +131,13 @@ One entry per task: what, why, alternatives, how to explain it.
 **What.** When a structured reply from the language model is cut off, we ask again, up to three times.
 
 **Why.** In testing the model sometimes wrote blank lines until it ran out of room.
+
+## Dec 26, 2026: trying again in a different way
+
+**What.** When a structured reply from the language model is cut off, each new try is a little less strict.
+
+**Why.** Asked the same way three times, it could fail the same way three times.
+
+**Alternatives.** More tries of the same kind, which cost more and changed nothing.
+
+**How to explain it.** "If a question confuses someone, ask it differently."
