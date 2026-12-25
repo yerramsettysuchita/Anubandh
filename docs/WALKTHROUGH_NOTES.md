@@ -115,3 +115,19 @@ One entry per task: what, why, alternatives, how to explain it.
 **Why.** The usual "letters only" pattern drops them in Telugu and Hindi, so two different words could look the same.
 
 **How to explain it.** "In Telugu a vowel sign is part of the word, so our code has to treat it that way."
+
+## Dec 25, 2026: encrypting what people save
+
+**What.** Personal notes are encrypted before they reach the database, with a key that lives only in the environment.
+
+**Why.** A copy of the database alone should tell nobody anything.
+
+**Alternatives.** Relying on the host's disk encryption. That protects a stolen disk, not a leaked database.
+
+**How to explain it.** "The database holds locked boxes. The key is kept somewhere else."
+
+## Dec 25, 2026: replies that never finish
+
+**What.** When a structured reply from the language model is cut off, we ask again, up to three times.
+
+**Why.** In testing the model sometimes wrote blank lines until it ran out of room.

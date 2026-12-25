@@ -4,6 +4,7 @@ import logging
 
 import httpx
 import pytest
+from pydantic import BaseModel
 
 from app.config import Settings
 from app.sarvam import SarvamClient, SarvamError
@@ -139,3 +140,23 @@ async def test_pitch_and_pace_reach_both_models():
         (PRIVATE, -0.2, 0.85),
         ("bulbul:v4-flash", -0.2, 0.85),
     ]
+
+
+async def test_an_unfinished_reply_is_asked_for_again():
+    class Reply(BaseModel):
+        word: str
+
+    contents, sent = ['{"word": "hi"\n \n \n', '{"word": "hi"}'], []
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        message = {"role": "assistant", "content": contents[len(sent) - 1]}
+        choice = {"index": 0, "message": message, "finish_reason": "stop"}
+        return httpx.Response(
+            200,
+            json={"id": "c", "object": "chat.completion", "created": 1, "model": "m",
+                  "choices": [choice]},
+        )  # fmt: skip
+
+    reply, timing = await make_client(handler).extract("Rules.", "Text.", Reply)
+    assert (reply.word, timing.attempts, len(sent)) == ("hi", 2, 2)

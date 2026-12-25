@@ -11,7 +11,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass, field
 
 import httpx
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from sarvamai import AsyncSarvamAI
 from sarvamai.core.api_error import ApiError
 
@@ -27,6 +27,7 @@ CHAT_MODEL = "sarvam-105b"
 LIVE_CHAT_MODEL = "sarvam-105b-conversations"
 SILENCE_MS = 400
 LIVE_SAMPLE_RATE = 24000
+ONE_LINE = "Reply with compact JSON on a single line, with no blank space around it."
 EXPRESSIVE_LABEL = "Sarvam's latest TTS model"
 LIVE_LABEL = "Bulbul v4 Flash"
 EXPRESSIVE_MAX_CHARS = 500  # tags included
@@ -187,12 +188,11 @@ class SarvamClient:
     ) -> tuple[M, Timing]:
         # Structured output: https://docs.sarvam.ai/api/token-factory/chat-completions.md
         # Reasoning tokens count towards max_tokens, so leave room for them.
-        response, timing = await self._call(
-            "extract",
-            lambda: self._sdk.chat.completions_v2(
+        async def once() -> M:
+            response = await self._sdk.chat.completions_v2(
                 model=CHAT_MODEL,
                 messages=[
-                    {"role": "system", "content": instructions},
+                    {"role": "system", "content": f"{instructions}\n{ONE_LINE}"},
                     {"role": "user", "content": text},
                 ],
                 response_format={
@@ -203,11 +203,17 @@ class SarvamClient:
                         "schema": schema.model_json_schema(),
                     },
                 },
+                temperature=0,
                 max_tokens=4096,
                 request_options={"timeout_in_seconds": 60, "max_retries": 0},
-            ),
-        )
-        return schema.model_validate_json(response.choices[0].message.content or ""), timing
+            )
+            try:
+                return schema.model_validate_json(response.choices[0].message.content or "")
+            except ValidationError:
+                # Now and then it writes blank lines until it runs out of room. Ask again.
+                raise SarvamError("extract", "unfinished reply") from None
+
+        return await self._call("extract", once)
 
     async def speak_live(self, text: str, language: str, speaker: str) -> AsyncIterator[bytes]:
         """Stream 24 kHz mono 16-bit PCM. Retries only before any audio has played."""

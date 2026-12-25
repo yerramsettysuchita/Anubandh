@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     livekit_api_key: SecretStr = SecretStr("")
     livekit_api_secret: SecretStr = SecretStr("")
 
+    # Encrypts saved memories. Without it, nothing is ever remembered. Losing it loses them.
+    memory_key: SecretStr = SecretStr("")
+
     # SQLite on this computer; a Postgres address in production.
     database_url: SecretStr = SecretStr("sqlite:///anubandh.db")
 
