@@ -1,0 +1,22 @@
+# Secrets and private notes
+.env
+.env.*
+!.env.example
+docs_private/
+docs/*FEEDBACK*.md
+
+# Recordings and local data
+*.wav
+*.mp3
+*.db
+*.sqlite3
+evals/recordings/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Node
+node_modules/
+.next/
