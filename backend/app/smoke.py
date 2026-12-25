@@ -10,12 +10,14 @@ from collections.abc import Awaitable, Callable
 from datetime import datetime
 from difflib import SequenceMatcher
 from functools import partial
+from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
 from app.config import ROOT, Settings, get_settings
 from app.sarvam import SarvamClient
 
+LOG_HEADING = "## Credit log"
 PRIVATE = ROOT / "docs_private"
 CLIPS = PRIVATE / "clips"
 VOICES = {
@@ -91,6 +93,13 @@ async def check(product: str, test: str, run: Callable[[], Awaitable[tuple[bool,
 def expressive_languages(settings: Settings) -> list[str]:
     """The expressive model is optional, so its checks run only when it is configured."""
     return list(EXPRESSIVE) if settings.sarvam_tts_model_primary.get_secret_value() else []
+
+
+def save_report(path: Path, report: str) -> None:
+    """Replace the last report but keep the hand-written credit log below it."""
+    old = path.read_text("utf-8") if path.exists() else ""
+    _, heading, log = old.partition(LOG_HEADING)
+    path.write_text(report.rstrip() + "\n" + (f"\n{heading}{log}" if heading else ""), "utf-8")
 
 
 async def main() -> int:
@@ -204,7 +213,7 @@ async def main() -> int:
         "Not called yet, so don't tick them: Sarvam Prism, Voice Cloning.",
         "",
     ]
-    (PRIVATE / "SARVAM_USAGE.md").write_text("\n".join(lines), encoding="utf-8")
+    save_report(PRIVATE / "SARVAM_USAGE.md", "\n".join(lines))
     for product, test, ok, detail in rows:
         print("PASS" if ok else "FAIL", "|", product, "|", test, "|", detail)
     return 0 if all(row[2] for row in rows) else 1

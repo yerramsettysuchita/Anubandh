@@ -1,0 +1,7 @@
+# Allow only what the server needs, so a stray file can never reach an image.
+*
+!pyproject.toml
+!uv.lock
+!app
+**/__pycache__
+**/.env*

@@ -45,3 +45,13 @@ One entry per task: what, why, alternatives, how to explain it.
 **Measured.** Lighthouse mobile, three local runs: performance 97, accessibility 100, best practices 100, SEO 100. Every text colour passes WCAG AA.
 
 **How to explain it.** "Every person and object is drawn in code, so they can react, stay sharp and load quickly."
+
+## Dec 25, 2026: a container for the backend
+
+**What.** A Dockerfile that runs the backend on any container host as an ordinary user, with settings read only from the environment.
+
+**Why.** Live audio needs a server that stays connected, which the website's host is not built for. The build accepts only a short list of files, so a stray private file can't end up in an image.
+
+**Alternatives.** Listing files to leave out is more common, but it fails the day someone adds a new private file.
+
+**How to explain it.** "The image contains the code and nothing else. Keys are handed to it when it starts."
