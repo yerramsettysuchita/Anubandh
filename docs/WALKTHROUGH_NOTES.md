@@ -55,3 +55,13 @@ One entry per task: what, why, alternatives, how to explain it.
 **Alternatives.** Listing files to leave out is more common, but it fails the day someone adds a new private file.
 
 **How to explain it.** "The image contains the code and nothing else. Keys are handed to it when it starts."
+
+## Dec 25, 2026: access code and usage limits
+
+**What.** Live features need an access code. The server also limits sessions at once, turns and characters a minute, and minutes a day, and accepts connections only from our own pages.
+
+**Why.** Every minute of use costs money, and a public address can be found by anyone. With no code set, the server refuses everyone, so a forgotten setting is safe.
+
+**Alternatives.** Full accounts, which come later. Limits alone would still let a stranger use up the day.
+
+**How to explain it.** "The key never leaves our server, and the server decides who may spend it and how much."

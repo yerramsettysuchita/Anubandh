@@ -22,6 +22,11 @@ class Settings(BaseSettings):
     sarvam_tts_model_primary: SecretStr = SecretStr("")
     sarvam_tts_model_fallback: str = "bulbul:v4-flash"
 
+    # Without an access code of 12 characters or more, live features refuse everyone.
+    access_code: SecretStr = SecretStr("")
+    allowed_origins: str = "http://localhost:3000,https://anubandh-self.vercel.app"
+    live_minutes_per_day: int = 60
+
 
 @lru_cache
 def get_settings() -> Settings:

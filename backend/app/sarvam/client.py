@@ -157,6 +157,14 @@ class SarvamClient:
             keyterms=json.dumps(keyterms, ensure_ascii=False),
         )
 
+    def speech_socket(self):
+        """Open a live speech socket that can stay warm between turns. Async context manager."""
+        # Configure it first, then send text and flush. It closes after 60 s without a message.
+        # https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/streaming-api/web-socket.md
+        return self._sdk.text_to_speech_streaming.connect(
+            model=self._live_model, send_completion_event="true"
+        )
+
     async def transcribe(
         self, wav: bytes, language: str, mode: str = "transcribe"
     ) -> tuple[str, Timing]:
