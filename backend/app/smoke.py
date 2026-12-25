@@ -13,7 +13,7 @@ from functools import partial
 
 from pydantic import BaseModel, ConfigDict
 
-from app.config import ROOT, get_settings
+from app.config import ROOT, Settings, get_settings
 from app.sarvam import SarvamClient
 
 PRIVATE = ROOT / "docs_private"
@@ -88,9 +88,15 @@ async def check(product: str, test: str, run: Callable[[], Awaitable[tuple[bool,
     return product, test, passed, detail.replace("|", "/").replace("\n", " ")
 
 
+def expressive_languages(settings: Settings) -> list[str]:
+    """The expressive model is optional, so its checks run only when it is configured."""
+    return list(EXPRESSIVE) if settings.sarvam_tts_model_primary.get_secret_value() else []
+
+
 async def main() -> int:
     CLIPS.mkdir(parents=True, exist_ok=True)
-    client = SarvamClient(get_settings())
+    settings = get_settings()
+    client = SarvamClient(settings)
 
     async def translate(target: str, model: str, mode: str):
         text, timing = await client.translate(
@@ -172,8 +178,10 @@ async def main() -> int:
                 for language in ADDED
             ),
             check("Sarvam 105B", "structured memory", extract),
-            check(latest, "expressive te-IN", lambda: expressive("te-IN")),
-            check(latest, "expressive hi-IN", lambda: expressive("hi-IN")),
+            *(
+                check(latest, f"expressive {language}", partial(expressive, language))
+                for language in expressive_languages(settings)
+            ),
         ),
     )
     await client.aclose()
