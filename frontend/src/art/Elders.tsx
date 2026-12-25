@@ -6,9 +6,12 @@ const SKIN_HER = "#C68A5F";
 const SKIN_HIM = "#B87A50";
 
 /** Seated. Feet rest at y = 330; the seat is at y = 236. */
-export function Grandmother({ pose = "idle" }: CharacterProps) {
-  const [left, right] = adultReach[pose];
+export function Grandmother({ pose = "idle", act, held }: CharacterProps) {
+  const [left, right] = act?.reach ?? adultReach[pose];
   const border = paint.turmeric;
+  const rightArm = (
+    <Arm shoulder={[46, 122]} reach={right} skin={SKIN_HER} sleeve={paint.leaf} cover={0.36} bangles={paint.brass} />
+  );
   return (
     <g>
       <g {...outline}>
@@ -31,10 +34,11 @@ export function Grandmother({ pose = "idle" }: CharacterProps) {
         />
         <path d="M22 96q-20 50-72 76l-2 12q60-26 86-87z" fill={border} />
       </g>
-      <Arm shoulder={[46, 122]} reach={right} skin={SKIN_HER} sleeve={paint.leaf} cover={0.36} bangles={paint.brass} />
+      {!held && rightArm}
       <Head
         at={[0, 48]}
         pose={pose}
+        act={act}
         skin={SKIN_HER}
         brow="#8D8178"
         back={
@@ -62,12 +66,14 @@ export function Grandmother({ pose = "idle" }: CharacterProps) {
         <circle cx="-36" cy="16" r="3.600" fill={paint.brass} stroke={paint.teakDark} strokeWidth="1.500" />
         <circle cx="36" cy="16" r="3.600" fill={paint.brass} stroke={paint.teakDark} strokeWidth="1.500" />
       </Head>
+      {held}
+      {held && rightArm}
     </g>
   );
 }
 
-export function Grandfather({ pose = "idle" }: CharacterProps) {
-  const [left, right] = adultReach[pose];
+export function Grandfather({ pose = "idle", act }: CharacterProps) {
+  const [left, right] = act?.reach ?? adultReach[pose];
   const shirt = paint.turmeric;
   return (
     <g>
@@ -94,7 +100,7 @@ export function Grandfather({ pose = "idle" }: CharacterProps) {
         <path d="M27 184q12 4 25 0l-1 13q-12 6-24 1z" fill={paint.leafDark} />
       </g>
       <Arm shoulder={[48, 122]} reach={right} skin={SKIN_HIM} sleeve={shirt} />
-      <Head at={[0, 48]} pose={pose} skin={SKIN_HIM} brow="#EFE8DC">
+      <Head at={[0, 48]} pose={pose} act={act} skin={SKIN_HIM} brow="#EFE8DC">
         <g {...outline}>
           <path d="M-32-20c-10 4-12 22-5 30c5-6 5-14 6-20zM32-20c10 4 12 22 5 30c-5-6-5-14-6-20z" fill="#EFE8DC" />
           <path d="M0 8c-6-3-17-1-21 8c8 3 16 1 21-3c5 4 13 6 21 3c-4-9-15-11-21-8z" fill="#EFE8DC" />

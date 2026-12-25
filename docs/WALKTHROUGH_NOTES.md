@@ -65,3 +65,53 @@ One entry per task: what, why, alternatives, how to explain it.
 **Alternatives.** Full accounts, which come later. Limits alone would still let a stranger use up the day.
 
 **How to explain it.** "The key never leaves our server, and the server decides who may spend it and how much."
+
+## Dec 25, 2026: drawings that can be posed
+
+**What.** The characters now accept an exact arm position, lean and mouth shape, one of them can sit, and the window has a night version.
+
+**Why.** Named poses were enough for a page, but not for movement that has to follow a sound frame by frame.
+
+**Alternatives.** A separate set of drawings for each use, which would drift apart.
+
+**How to explain it.** "One set of drawings, used everywhere."
+
+**What testing caught.** The style tool skips files that git ignores, so pages kept out of the repo lost their styling. Those folders are now named explicitly, which overrides that.
+
+## Dec 25, 2026: saying who it is for
+
+**What.** The landing page and README now say that this is for families whose grandparents and grandchildren no longer share a language.
+
+**Why.** "Across generations" alone left people asking why a family would need help to talk.
+
+**Alternatives.** Quoting a statistic about language loss. We use none without an official source.
+
+**How to explain it.** "They love each other. They just don't share a language any more."
+
+## Dec 25, 2026: pitch and pace for prepared speech
+
+**What.** The speech client can now set pitch and pace for clips made ahead of time.
+
+**Why.** A voice can fit a character better when it is a little deeper or slower.
+
+**Alternatives.** Changing the audio afterwards. Asking the speech service keeps it to one step.
+
+**How to explain it.** "Same voice, slightly deeper and slower."
+
+## Dec 25, 2026: accounts and storage
+
+**What.** Sign-up with an access code, sessions, and a small database: SQLite on a laptop, Postgres when hosted. Passwords and sign-in tokens are stored only as hashes. Deleting an account deletes everything under it.
+
+**Why.** People need to come back to their own data, and nobody else should reach it.
+
+**Alternatives.** A sign-in service saves work but sends personal details to one more company.
+
+**How to explain it.** "If someone copied our database, they still couldn't sign in as you."
+
+## Dec 25, 2026: comparing words in Indian scripts
+
+**What.** Text comparison now keeps vowel signs.
+
+**Why.** The usual "letters only" pattern drops them in Telugu and Hindi, so two different words could look the same.
+
+**How to explain it.** "In Telugu a vowel sign is part of the word, so our code has to treat it that way."

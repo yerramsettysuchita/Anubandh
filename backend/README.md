@@ -10,6 +10,6 @@ pinned: false
 
 # Anubandh backend
 
-Helping families talk across generations, built with Sarvam AI.
+Helping families talk across generations, for homes where grandparents and grandchildren no longer share a language. Built with Sarvam AI.
 
 Set `SARVAM_API_KEY` in the host's secrets. `.env.example` in the main repository lists every setting.

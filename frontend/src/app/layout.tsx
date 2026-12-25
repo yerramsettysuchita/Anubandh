@@ -44,7 +44,8 @@ export const viewport: Viewport = { themeColor: "#fcf3e3" };
 
 export const metadata: Metadata = {
   title: "Anubandh",
-  description: "Helping families talk across generations.",
+  description:
+    "Helping families talk across generations. For families whose grandparents and grandchildren no longer share a language.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

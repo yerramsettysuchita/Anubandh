@@ -236,8 +236,17 @@ class SarvamClient:
         except (ApiError, httpx.HTTPError) as exc:
             raise self._to_error("tts_stream", exc) from None
 
-    async def speak_expressive(self, script: str, language: str, speaker: str) -> Clip:
-        """Make a clip ahead of time. Falls back to the live model with the tags removed."""
+    async def speak_expressive(
+        self,
+        script: str,
+        language: str,
+        speaker: str,
+        delivery: dict[str, float] | None = None,
+    ) -> Clip:
+        """Make a clip ahead of time. Falls back to the live model with the tags removed.
+
+        delivery can set pitch (-0.5 to 0.5) and pace (0.5 to 2.0).
+        """
         if len(script) > EXPRESSIVE_MAX_CHARS:
             raise ValueError(f"Script is over {EXPRESSIVE_MAX_CHARS} characters; split it up.")
         reason = "not_configured"
@@ -245,7 +254,7 @@ class SarvamClient:
             try:
                 (audio, warnings), timing = await self._call(
                     "tts_expressive",
-                    lambda: self._post_expressive(script, language, speaker),
+                    lambda: self._post_expressive(script, language, speaker, delivery),
                     attempts=2,
                 )
                 return Clip(audio, EXPRESSIVE_LABEL, timing, warnings=warnings)
@@ -253,9 +262,11 @@ class SarvamClient:
                 if error.status in (401, 402, 403):
                     raise  # a key or credit problem would stop the fallback too
                 reason = "not_enabled" if error.status == 422 else "unavailable"
-        return await self._speak_flash(strip_tags(script), language, speaker, reason)
+        return await self.speak_flash(strip_tags(script), language, speaker, reason, delivery)
 
-    async def _post_expressive(self, script: str, language: str, speaker: str) -> tuple[bytes, int]:
+    async def _post_expressive(
+        self, script: str, language: str, speaker: str, delivery: dict[str, float] | None = None
+    ) -> tuple[bytes, int]:
         # Plain REST, so the project stays on the stable SDK.
         # https://docs.sarvam.ai/api-reference/text-to-speech/convert.md
         response = await self._http.post(
@@ -266,6 +277,7 @@ class SarvamClient:
                 "language_code": language,
                 "model": self._expressive_model,
                 "speaker": speaker,
+                **(delivery or {}),
             },
             timeout=EXPRESSIVE_TIMEOUT_S,
         )
@@ -279,9 +291,15 @@ class SarvamClient:
             raise SarvamError("tts_expressive", "no audio in response", response.status_code)
         return base64.b64decode(body["audios"][0]), len(body.get("warnings") or [])
 
-    async def _speak_flash(
-        self, text: str, language: str, speaker: str, reason: str | None
+    async def speak_flash(
+        self,
+        text: str,
+        language: str,
+        speaker: str,
+        reason: str | None = None,
+        delivery: dict[str, float] | None = None,
     ) -> Clip:
+        # https://docs.sarvam.ai/api-reference/text-to-speech/convert.md
         response, timing = await self._call(
             "tts_fallback",
             lambda: self._sdk.text_to_speech.convert(
@@ -290,6 +308,7 @@ class SarvamClient:
                 model=self._live_model,
                 speaker=speaker,
                 request_options={"timeout_in_seconds": 60, "max_retries": 0},
+                **(delivery or {}),
             ),
         )
         return Clip(base64.b64decode(response.audios[0]), LIVE_LABEL, timing, reason)

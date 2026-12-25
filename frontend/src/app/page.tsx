@@ -10,6 +10,9 @@ export default function Home() {
         <p className="mx-auto mt-4 max-w-xl text-xl text-ink md:text-2xl">
           Helping families talk across generations.
         </p>
+        <p className="mx-auto mt-2 max-w-xl text-lg text-balance text-ink">
+          For families whose grandparents and grandchildren no longer share a language.
+        </p>
         <p className="mt-3 text-ink-muted">
           Powered by{" "}
           <a className="text-action underline underline-offset-4" href="https://www.sarvam.ai">

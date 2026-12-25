@@ -5,8 +5,11 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.168",
     "httpx>=0.29",
+    "livekit>=1.4",
+    "livekit-api>=2.1",
     "pydantic-settings>=2.16",
     "sarvamai>=0.1.52",
+    "sqlalchemy>=2.0",
     "uvicorn[standard]>=0.58",
     "wordfreq>=3.1.1",
 ]

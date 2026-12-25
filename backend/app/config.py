@@ -27,6 +27,14 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:3000,https://anubandh-self.vercel.app"
     live_minutes_per_day: int = 60
 
+    # Calls between two phones. https://docs.livekit.io/frontends/authentication/tokens.md
+    livekit_url: str = ""
+    livekit_api_key: SecretStr = SecretStr("")
+    livekit_api_secret: SecretStr = SecretStr("")
+
+    # SQLite on this computer; a Postgres address in production.
+    database_url: SecretStr = SecretStr("sqlite:///anubandh.db")
+
 
 @lru_cache
 def get_settings() -> Settings:

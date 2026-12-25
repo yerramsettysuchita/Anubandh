@@ -15,13 +15,13 @@ const SKIN_FATHER = "#B5764B";
 const SKIN_CHILD = "#CB9065";
 
 /** Standing. Feet rest at y = 376. */
-export function Father({ pose = "idle", tray = false }: CharacterProps & { tray?: boolean }) {
+export function Father({ pose = "idle", act, tray = false }: CharacterProps & { tray?: boolean }) {
   const [left, right] = tray
     ? [
         { elbow: [-80, 172], hand: [-34, 176] } as Reach,
         { elbow: [80, 172], hand: [34, 176] } as Reach,
       ]
-    : adultReach[pose];
+    : (act?.reach ?? adultReach[pose]);
   const kurta = paint.peacock;
   return (
     <g>
@@ -46,7 +46,7 @@ export function Father({ pose = "idle", tray = false }: CharacterProps & { tray?
           <path d="M-52 176q52 12 104 0l-5 10q-47 10-94 0z" fill={paint.brass} />
         </g>
       )}
-      <Head at={[0, 48]} pose={pose} skin={SKIN_FATHER}>
+      <Head at={[0, 48]} pose={pose} act={act} skin={SKIN_FATHER}>
         <path
           d="M-34 6c0 24 15 35 34 35S34 30 34 6c-3 7-8 9-13 7c-6-6-14-7-21-4c-7-3-15-2-21 4c-5 2-10 0-13-7zM-10 17q10-4 20 0q-2 9-10 9t-10-9z"
           fill={paint.hair}
@@ -67,7 +67,7 @@ export function Father({ pose = "idle", tray = false }: CharacterProps & { tray?
   );
 }
 
-const childReach: Record<Pose, [Reach, Reach]> = {
+export const childReach: Record<Pose, [Reach, Reach]> = {
   idle: [
     { elbow: [-58, 146], hand: [-26, 158] },
     { elbow: [58, 146], hand: [26, 158] },
@@ -91,8 +91,8 @@ const childReach: Record<Pose, [Reach, Reach]> = {
 };
 
 /** Sitting cross-legged. The floor is at y = 196. */
-export function Child({ pose = "idle" }: CharacterProps) {
-  const [left, right] = childReach[pose];
+export function Child({ pose = "idle", act }: CharacterProps) {
+  const [left, right] = act?.reach ?? childReach[pose];
   return (
     <g>
       <g {...outline}>
@@ -105,6 +105,7 @@ export function Child({ pose = "idle" }: CharacterProps) {
       <Head
         at={[0, 46]}
         pose={pose}
+        act={act}
         skin={SKIN_CHILD}
         tilt={8}
         back={

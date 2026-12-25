@@ -1,4 +1,11 @@
 @import "tailwindcss";
+/* Tailwind skips files that git ignores, wildcards included. Naming a folder overrides that. */
+@source "../live";
+@source "./talk";
+@source "./art";
+@source "../call";
+@source "./family";
+@source "./join";
 
 @theme {
   --color-ground: #fcf3e3;

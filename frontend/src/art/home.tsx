@@ -2,20 +2,20 @@ import { INK, outline, paint } from "./ink";
 
 type Place = { x: number; y: number };
 
-export function Window({ x, y }: Place) {
+export function Window({ x, y, night = false }: Place & { night?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`} {...outline}>
       <rect width="190" height="210" rx="4" fill={paint.teak} />
-      <rect x="14" y="14" width="162" height="182" fill={paint.sky} />
+      <rect x="14" y="14" width="162" height="182" fill={night ? "#2C3A66" : paint.sky} />
       <g strokeWidth="2">
-        <circle cx="136" cy="54" r="17" fill="#F6D98B" stroke="none" />
-        <path d="M14 150q40-22 84-8t78-6v60H14z" fill={paint.leaf} />
+        <circle cx="136" cy="54" r="17" fill={night ? "#FBF3DC" : "#F6D98B"} stroke="none" />
+        <path d="M14 150q40-22 84-8t78-6v60H14z" fill={night ? "#24492F" : paint.leaf} />
         <path d="M58 158q8-46-2-86h9q12 42 5 86z" fill={paint.teak} />
         <path
           d="M61 74q-30-18-46 6q24-8 46-6zq-22 6-28 30q14-22 28-30zq4-30 34-28q-22 8-34 28zq30-8 42 16q-20-14-42-16zq20 12 16 36q-8-22-16-36z"
           fill={paint.leafDark}
         />
-        <path d="M92 196v-34l34-24 38 24v34z" fill="#F0D9B0" />
+        <path d="M92 196v-34l34-24 38 24v34z" fill={night ? "#FFCF70" : "#F0D9B0"} />
         <path d="M84 166l42-32 48 32-4 6-44-28-38 28z" fill={paint.coral} />
       </g>
       <path d="M95 14v182M14 105h162" strokeWidth="9" />

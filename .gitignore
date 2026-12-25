@@ -20,3 +20,5 @@ __pycache__/
 # Node
 node_modules/
 .next/
+
+video\out\bundle

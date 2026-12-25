@@ -27,10 +27,16 @@ export const paint = {
 
 export type Pose = "idle" | "listening" | "speaking" | "laughing" | "waving";
 export const POSES: Pose[] = ["idle", "listening", "speaking", "laughing", "waving"];
-export type CharacterProps = { pose?: Pose };
-
 type Point = [number, number];
 export type Reach = { elbow: Point; hand: Point };
+/** Exact settings that replace the pose's own, for drawing one frame at a time. */
+export type Act = { reach?: [Reach, Reach]; lean?: number; mouth?: Pose; worried?: boolean };
+export type CharacterProps = {
+  pose?: Pose;
+  act?: Act;
+  /** Something in the raised hand, drawn between the face and the fingers. */
+  held?: ReactNode;
+};
 
 const settle = { type: "spring", stiffness: 120, damping: 17 } as const;
 
@@ -136,6 +142,7 @@ export function Head({
   back,
   brow = INK,
   tilt = 5,
+  act,
   children,
 }: {
   at: Point;
@@ -144,10 +151,12 @@ export function Head({
   back?: ReactNode;
   brow?: string;
   tilt?: number;
+  act?: Act;
   children?: ReactNode;
 }) {
   const happy = pose === "laughing";
-  const lean = pose === "listening" ? tilt : pose === "laughing" ? -tilt : 0;
+  const lean =
+    act?.lean ?? (pose === "listening" ? tilt : pose === "laughing" ? -tilt : 0);
   return (
     <g transform={`translate(${at})`}>
       <m.g
@@ -176,13 +185,13 @@ export function Head({
             </g>
           )}
           <path
-            d={pose === "listening" ? "M-20-15q7-6 14-1M6-16q7-5 14 1" : "M-20-13q7-5 14-1M6-14q7-4 14 1"}
+            d={act?.worried ? "M-20-12q6-7 13-7M7-19q7 0 13 7" : pose === "listening" ? "M-20-15q7-6 14-1M6-16q7-5 14 1" : "M-20-13q7-5 14-1M6-14q7-4 14 1"}
             fill="none"
             stroke={brow}
             strokeWidth="3.4"
           />
           <path d="M0-1q5 7-2 8" fill="none" />
-          {MOUTH[pose]}
+          {act?.worried && act.mouth !== "speaking" ? <path d="M-8 18q8-6 16 0" fill="none" /> : MOUTH[act?.mouth ?? pose]}
         </g>
         {children}
       </m.g>

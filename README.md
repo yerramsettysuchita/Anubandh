@@ -1,6 +1,6 @@
 # Anubandh
 
-Helping families talk across generations, built with Sarvam AI.
+Helping families talk across generations, for homes where grandparents and grandchildren no longer share a language. Built with Sarvam AI.
 
 **Live:** https://anubandh-self.vercel.app/
 

@@ -129,3 +129,13 @@ def test_strip_tags_keeps_ordinary_text():
 def test_private_settings_do_not_print():
     settings = Settings(_env_file=None, sarvam_api_key="k1", sarvam_tts_model_primary=PRIVATE)
     assert "k1" not in repr(settings) and PRIVATE not in repr(settings)
+
+
+async def test_pitch_and_pace_reach_both_models():
+    sent = []
+    client = make_client(by_model(sent, httpx.Response(422, json={})))
+    await client.speak_expressive("Hi", "te-IN", "v", {"pitch": -0.2, "pace": 0.85})
+    assert [(b["model"], b["pitch"], b["pace"]) for b in sent] == [
+        (PRIVATE, -0.2, 0.85),
+        ("bulbul:v4-flash", -0.2, 0.85),
+    ]
