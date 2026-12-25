@@ -11,3 +11,23 @@ One entry per task: what, why, alternatives, how to explain it.
 **Alternatives.** Listing the private terms in the script would itself publish them, so it reads them from ignored local files.
 
 **How to explain it.** "We read the docs before writing code, and made leaking a secret hard before there was one to leak."
+
+## Dec 25, 2026: Sarvam client and app shell
+
+**What.** A FastAPI backend with one Sarvam client, unit tests, a real smoke test (`python -m app.smoke`), and a Next.js shell.
+
+**Why.** Every call goes through one place, so retries, timing and error messages behave the same everywhere. Errors a retry can't fix, such as empty credits, are never retried.
+
+**Alternatives.** The SDK has its own retries, but they would hide how long each stage really took.
+
+**How to explain it.** "Unit tests prove our logic without spending credits. The smoke test proves the real services answer."
+
+## Dec 25, 2026: more languages and deploy preparation
+
+**What.** The smoke test now covers Tamil, Kannada and Malayalam as well as Telugu and Hindi. The frontend is ready to deploy, with its Node version pinned.
+
+**Why.** A language is only supported once speaking, listening and translating have each worked in it.
+
+**Alternatives.** Trusting the docs' language list. It says what should work, not what does with our settings.
+
+**How to explain it.** "We tested every language we list."

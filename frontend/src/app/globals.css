@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #fbf6ec;
+  --color-sunken: #f3ebdc;
+  --color-raised: #ffffff;
+  --color-ink: #2a211b;
+  --color-ink-muted: #6b5d52;
+  --color-control: #8c7b6c;
+  --color-accent: #a8232f;
+  --color-ok: #2f6b3a;
+  --color-warn: #8a5200;
+  --color-error: #8c1d5b;
+  --color-info: #2b5c86;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-telugu: var(--font-noto-telugu), sans-serif;
+  --font-devanagari: var(--font-noto-devanagari), sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-ink;
+  }
+
+  /* Indic scripts stack marks above and below the line, so they need more room. */
+  :lang(te) {
+    font-family: var(--font-telugu);
+    line-height: 1.7;
+  }
+
+  :lang(hi) {
+    font-family: var(--font-devanagari);
+    line-height: 1.7;
+  }
+}
