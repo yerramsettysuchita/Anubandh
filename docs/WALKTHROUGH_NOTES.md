@@ -31,3 +31,17 @@ One entry per task: what, why, alternatives, how to explain it.
 **Alternatives.** Trusting the docs' language list. It says what should work, not what does with our settings.
 
 **How to explain it.** "We tested every language we list."
+
+## Dec 25, 2026: illustrated look
+
+**What.** A new palette and type set, a small library of original SVG characters and home pieces, and a landing page with an animated family scene.
+
+**Why.** A warm home says who this is for faster than a paragraph does. Drawing in code keeps it sharp at any size and small: the whole page is about 8 KB of compressed HTML.
+
+**Alternatives.** Stock or generated pictures would be faster to add, but they can't change pose, are heavier, and wouldn't be ours.
+
+**What testing caught.** The pause button changed its label while the swing kept moving, and reduced motion made the server and browser disagree about the page. Ambient movement is now CSS, which fixed both.
+
+**Measured.** Lighthouse mobile, three local runs: performance 97, accessibility 100, best practices 100, SEO 100. Every text colour passes WCAG AA.
+
+**How to explain it.** "Every person and object is drawn in code, so they can react, stay sharp and load quickly."

@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Bricolage_Grotesque,
   Inter,
   Noto_Sans_Devanagari,
+  Noto_Sans_Kannada,
+  Noto_Sans_Malayalam,
+  Noto_Sans_Tamil,
   Noto_Sans_Telugu,
 } from "next/font/google";
 import "./globals.css";
@@ -21,13 +24,33 @@ const devanagari = Noto_Sans_Devanagari({
   preload: false,
 });
 
+const tamil = Noto_Sans_Tamil({
+  subsets: ["tamil"],
+  variable: "--font-noto-tamil",
+  preload: false,
+});
+const kannada = Noto_Sans_Kannada({
+  subsets: ["kannada"],
+  variable: "--font-noto-kannada",
+  preload: false,
+});
+const malayalam = Noto_Sans_Malayalam({
+  subsets: ["malayalam"],
+  variable: "--font-noto-malayalam",
+  preload: false,
+});
+
+export const viewport: Viewport = { themeColor: "#fcf3e3" };
+
 export const metadata: Metadata = {
   title: "Anubandh",
   description: "Helping families talk across generations.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = [bricolage, inter, telugu, devanagari].map((font) => font.variable).join(" ");
+  const fonts = [bricolage, inter, telugu, devanagari, tamil, kannada, malayalam]
+    .map((font) => font.variable)
+    .join(" ");
   return (
     <html lang="en" className={fonts}>
       <body>{children}</body>

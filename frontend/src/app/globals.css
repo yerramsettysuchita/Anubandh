@@ -1,22 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ground: #fbf6ec;
-  --color-sunken: #f3ebdc;
+  --color-ground: #fcf3e3;
+  --color-sunken: #f4e6cf;
   --color-raised: #ffffff;
-  --color-ink: #2a211b;
-  --color-ink-muted: #6b5d52;
-  --color-control: #8c7b6c;
-  --color-accent: #a8232f;
-  --color-ok: #2f6b3a;
-  --color-warn: #8a5200;
-  --color-error: #8c1d5b;
-  --color-info: #2b5c86;
+  --color-ink: #33201a;
+  --color-ink-muted: #6a5145;
+  --color-control: #8e7362;
+  --color-action: #9c3420;
+  --color-floor: #a8432b;
+  --color-teak: #6b4026;
+  --color-peacock: #0f5e70;
+  --color-leaf: #3e6632;
+  /* Decoration only: too light for text or controls on cream. */
+  --color-turmeric: #e2a52b;
+  --color-brass: #b98a2f;
+  --color-ok: #3e6632;
+  --color-warn: #7f4a00;
+  --color-error: #7e1d52;
+  --color-info: #0f5e70;
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-telugu: var(--font-noto-telugu), sans-serif;
   --font-devanagari: var(--font-noto-devanagari), sans-serif;
+  --font-tamil: var(--font-noto-tamil), sans-serif;
+  --font-kannada: var(--font-noto-kannada), sans-serif;
+  --font-malayalam: var(--font-noto-malayalam), sans-serif;
 }
 
 @layer base {
@@ -33,5 +43,78 @@
   :lang(hi) {
     font-family: var(--font-devanagari);
     line-height: 1.7;
+  }
+
+  :lang(ta) {
+    font-family: var(--font-tamil);
+    line-height: 1.7;
+  }
+
+  :lang(kn) {
+    font-family: var(--font-kannada);
+    line-height: 1.7;
+  }
+
+  :lang(ml) {
+    font-family: var(--font-malayalam);
+    line-height: 1.7;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-peacock);
+    outline-offset: 3px;
+  }
+}
+
+/* Ambient movement in the drawings. Reduced motion never starts it; the pause button holds it. */
+@media (prefers-reduced-motion: no-preference) {
+  .art-swing {
+    transform-origin: 610px 10px;
+    animation: art-swing 5.2s ease-in-out infinite alternate;
+  }
+
+  .art-flame {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: art-flame 1.8s ease-in-out infinite;
+  }
+
+  .art-blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: art-blink 4.6s linear infinite;
+  }
+
+  [data-paused="true"] :is(.art-swing, .art-flame, .art-blink) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes art-swing {
+  from {
+    transform: rotate(-0.9deg);
+  }
+  to {
+    transform: rotate(0.9deg);
+  }
+}
+
+@keyframes art-flame {
+  33% {
+    transform: scale(0.94, 1.14);
+  }
+  66% {
+    transform: scale(1.05, 0.94);
+  }
+}
+
+@keyframes art-blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.1);
   }
 }
